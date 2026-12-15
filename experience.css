@@ -285,6 +285,60 @@ body[data-still] #guideMotion path+path{display:inline}
 }
 @media(max-width:370px),(max-height:440px){#guide .chatHost{flex-basis:48px;height:48px}}
 
+/* Phone touch targets and compact layouts */
+@media(max-width:930px){
+ .bar .quickDon,#next,.offerBody button,.calc .text,.shortcut .text,.studioActions .text,#about [data-chat]{min-height:44px}
+ .closer .email{display:grid;align-items:center;min-height:44px}
+ .speech:after{bottom:-10px;width:14px;height:14px}
+ #menu{width:44px;flex-shrink:0}
+ .speech strong{white-space:nowrap;min-height:44px;gap:6px;padding:9px 11px}
+ .control input{height:44px}
+ .control input::-webkit-slider-thumb{width:23px;height:23px}
+ .control input::-moz-range-thumb{width:23px;height:23px}
+}
+@media(max-width:760px){
+ .bar{gap:10px}
+ .pitch>p:not(.tag){text-wrap:balance}
+ .pitch .btn{min-height:46px}
+ .section{padding-block:50px}
+ .split,#faq .split{gap:24px}
+ .services,.road{row-gap:24px}
+ .formats button{min-height:44px}
+ footer>.wrap{padding:36px 0 calc(24px + env(safe-area-inset-bottom))}
+ .footlinks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 12px;margin:10px 0}
+ .footlinks>div{gap:0;align-content:start}
+ .footlinks strong{margin-bottom:5px}
+ .footlinks a,.bottom a,.bottom button{display:flex;align-items:center;min-height:44px}
+ .bottom{row-gap:4px}
+}
+@media(max-width:375px){
+ .speech strong{font-size:14px;gap:5px;padding-inline:8px}
+ .speech strong .i{width:16px;height:16px}
+ .pitch .actions{gap:7px}
+}
+@media(max-width:700px),(max-height:540px) and (max-width:930px){
+ #guideMotion{height:40px;width:40px}
+ #guide .x{width:44px;height:44px}
+ #guide #prompts{gap:6px}
+ #guide #prompts button{min-height:40px;padding:6px 10px}
+ #guide #log p{font-size:15px;max-width:98%}
+ #guide #log{overscroll-behavior:contain}
+ #guide #query{min-width:0}
+}
+@media(max-width:700px) and (min-height:541px){
+ #guide[open]{height:min(700px,94dvh);padding-bottom:max(14px,env(safe-area-inset-bottom))}
+}
+@media(min-width:600px) and (max-width:930px) and (max-height:540px){
+ #guide[open]{display:grid;width:96vw;height:96dvh;max-height:96dvh;padding:12px 16px;grid-template-columns:minmax(0,1fr) 38%;grid-template-rows:auto minmax(96px,1fr) auto auto;gap:8px 14px}
+ #guide[open]>*{margin-bottom:0}
+ #guide .chatTop,#guide>small,#guide #question{grid-column:1/-1}
+ #guide .chatTop{padding-bottom:6px}
+ #guide #log{max-height:none;min-height:0}
+ #guide #prompts{overflow:auto;align-content:start;gap:5px}
+ #guide #prompts button{min-height:38px;font-size:13px}
+ #guide #query{padding-block:10px}
+}
+
 /* Translucent section tints share one animated backdrop. The original solid
    gradients remain in place without JavaScript or with reduced motion. */
 #aurora{position:fixed;inset:0;width:100%;height:100%;z-index:-1;mask-image:none;pointer-events:none}
