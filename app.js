@@ -404,72 +404,145 @@ all('.road button').forEach(button=>{
  button.onclick=()=>button.setAttribute('aria-expanded',String(button.getAttribute('aria-expanded')!=='true'));
 });
 
-// Register each 627px sprite cell on the original 820 x 1230 figure.
-// Paths follow the suit seams. The original head, glasses and legs never change.
+// Full-length stances use a shared 600 × 900 stage. Each drawing has its own
+// center of support, neck position, head angle and collar cut.
 function donFrames(original,sheets){
- const arm='M72 98H297V215L340 295 347 400 273 501H72Z';
- const thumb='M76 150H277L288 220 371 231 411 342 386 401 335 442 266 497H76Z';
- const chest='M90 151H280L291 217 362 267 423 263 457 291 510 282 523 345 430 415 341 444 268 503H90Z';
- const pockets='M84 175H269L288 220 364 284 423 360 458 455 444 536 426 585 414 685H84Z';
- const folded='M58 163H257L288 220 360 298 407 345 430 350 484 355 489 305 486 274 496 225 561 155H761V683H58Z';
- const open=arm+' M511 170H758V683H485L506 588 513 500 537 319 557 252Z';
  const poses=[
-  null,
-  [0,0,42,1.125,arm],       // Wave
-  [1,0,45,1.08,arm],        // One idea
-  [0,1,42,1.125,thumb],      // Thumbs up
-  [0,2,42,1.125,chest],     // Hand over heart
-  [1,1,45,1.08,folded],     // Folded arms
-  [0,3,40,1.126,pockets],   // At ease
-  [1,3,45,1.08,open],       // Open palms
+  // sheet, source range, chin x/y, stage x, top, roll, scale, collar relative to chin
+  [0,26,417,245,130,324,11, 12,.684,[-31,-13,28,-25]], // 1 Greeting
+  [0,470,861,635,130,268,12,-4,.69,[-37,-19,30,-34]], // 2 Folded arms
+  [0,923,1271,1088,132,282,17,-12,.69,[-37,-19,23,-36]], // 3 Crossed ankles
+  [0,1340,1755,1549,172,310,11,8,.747,[-41,-23,34,-34]], // 4 Lean in
+  [1,30,414,223,129,310,13,16,.68,[-27,-18,27,-18]], // 9 Hands clasped
+  [1,443,820,612,137,275,12,-6,.69,[-30,-18,28,-33]], // 10 Thinking
+  [1,853,1273,1135,134,381,12,6,.686,[-32,-24,30,-32]], // 11 Present
+  [1,1315,1747,1548,135,311,12,-8,.688,[-36,-18,23,-35]], // 12 Thumbs up
+ ];
+ // Extract the approved head once. Its angle changes independently of the
+ // torso. A single face remains visible through every change of silhouette.
+ const head=document.createElement('canvas');
+ head.width=160;head.height=187;
+ const h=head.getContext('2d');
+ h.translate(-300,-5);
+ h.clip(new Path2D('M300 5H460V129L447 137L442 146Q433 180 395 187Q366 190 344 168L335 148H300Z'));
+ h.drawImage(original,0,0);
+ // Knee pivot, inner trouser edge at knee and hem, entering and leaving
+ // swing in degrees. Positive angles move the free shoe to the viewer's left.
+ // The crossed-leg pose pivots lower to preserve the overlap at the knees.
+ const steps=[
+  [281,589,321,316, 4,8], [214,582,300,300,-11,-10],
+  [356,741,328,342,-6,-7], [370,580,305,290,-7, 3],
+  [244,586,310,310,-4, 9], [255,590,309,290,-8,-7],
+  [311,594,358,331,-7, 7], [254,590,308,280,-9,-10]
  ];
  const layer=document.createElement('canvas');
- layer.width=820;layer.height=720;
- const mask=layer.getContext('2d');
- function draw(canvas,n){
+ layer.width=600;layer.height=900;
+ const ctx=layer.getContext('2d');
+ const rig=poses.map((p,i)=>{
+  const [sheet,left,right,x,y,anchor,top,roll,size,cut]=p;
+  const [lx,ly,rx,ry]=cut;
+  const mask=new Path2D();
+  mask.rect(left,0,right-left,887);
+  mask.moveTo(x-89,0);mask.lineTo(x-89,y-29);
+  if(x===223)mask.lineTo(x-34,y-3);
+  mask.lineTo(x+lx,y+ly);mask.lineTo(x+rx,y+ry);
+  if(x===612||x===1548)mask.lineTo(x+44,y-17);
+  mask.lineTo(x+85,y-32);mask.lineTo(x+85,0);mask.closePath();
+  const [kx,ky,inner,hem,enter,exit]=steps[i];
+  const outer=kx<inner?0:600;
+  const leg=new Path2D();
+  leg.moveTo(outer,ky);leg.lineTo(inner,ky);
+  if(i===0){leg.lineTo(313,732);leg.lineTo(309,790);leg.lineTo(311,846)}
+  if(i===3){leg.lineTo(280,754);leg.lineTo(281,804);leg.lineTo(303,829)}
+  leg.lineTo(hem,900);leg.lineTo(outer,900);leg.closePath();
+  const fixed=new Path2D(leg);
+  fixed.rect(0,0,600,900);
+  function paint(){
+   ctx.save();
+   ctx.translate(anchor-x,top);
+   ctx.clip(mask,'evenodd');
+   ctx.drawImage(sheets[sheet],left,0,right-left,887,left,0,right-left,887);
+   ctx.restore();
+  }
+  return {anchor,chin:y+top,roll,size,kx,ky,enter,exit,leg,fixed,paint};
+ });
+ const mix=(a,b,t)=>a+(b-a)*t;
+ function ease(t){
+  t=Math.max(0,Math.min(1,t));
+  return t*t*(3-2*t);
+ }
+ function draw(canvas,from,to,t){
   const c=canvas.getContext('2d');
-  c.clearRect(0,0,820,1230);
-  c.drawImage(original,0,0);
-  if(n===0)return;
-  const [sheet,cell,x,sx,outline]=poses[n];
-  mask.clearRect(0,0,820,720);
-  mask.save();
-  mask.filter=outline===folded?'blur(2.5px)':'blur(5px)';
-  mask.fill(new Path2D(outline));
-  mask.clearRect(305,0,160,198); // Exclude even the soft edge from the face.
-  c.save();
-  c.globalCompositeOperation='destination-out';
-  c.drawImage(layer,0,0);
-  mask.filter='none';
-  mask.globalCompositeOperation='source-in';
-  mask.drawImage(sheets[sheet],(cell%2)*627,cell<2?0:627,627,627,x,0,627*sx,627*1.15);
-  mask.restore();
-  c.globalCompositeOperation='lighter';
-  c.drawImage(layer,0,0);
-  c.restore();
-  if(outline===folded){
-   // Reuse Don's navy watch dial at the new wrist angle.
+  const a=rig[from],b=rig[to];
+  const travel=ease((t-.06)/.84);
+  const weight=ease((t-.405)/.21);
+  const dip=Math.sin(Math.PI*travel);
+  const cx=mix(a.anchor,b.anchor,travel);
+  const cy=mix(a.chin,b.chin,travel)+dip*9;
+  c.clearRect(0,0,600,900);
+  function body(p,opacity,swing){
+   if(opacity===0)return;
+   ctx.clearRect(0,0,600,900);
+   const turn=swing*Math.PI/180;
+   if(Math.abs(turn)<.002)p.paint();
+   else{
+    ctx.save();
+    ctx.clip(p.fixed,'evenodd');
+    p.paint();
+    ctx.restore();
+    // Swing the free lower leg in an arc, lifting the shoe during the step.
+    // Paint over the knee overlap before compositing the entire stance.
+    ctx.save();
+    ctx.translate(p.kx,p.ky-16*Math.abs(swing)/12);
+    ctx.rotate(turn);
+    ctx.translate(-p.kx,-p.ky);
+    ctx.clip(p.leg);
+    p.paint();
+    ctx.restore();
+   }
    c.save();
-   c.translate(409.5,366);
-   c.rotate(-1.08);
-   c.beginPath();
-   c.ellipse(0,0,12,12,0,0,Math.PI*2);
-   c.clip();
-   c.drawImage(original,560,582,22,27,-12,-12,24,24);
+   c.globalAlpha=opacity;
+   c.globalCompositeOperation='lighter';
+   // Transfer weight through the shoulders while the supporting sole stays put.
+   const lean=(p.anchor-cx)/(885-p.chin),bend=(p.chin-cy)/(885-p.chin);
+   c.translate(p.anchor,885);
+   c.transform(1,0,lean,1+bend,0,0);
+   c.drawImage(layer,-p.anchor,-885);
+   c.restore();
+  }
+  body(a,1-weight,a.exit*ease((t-.10)/.47));
+  body(b,weight,b.enter*(1-ease((t-.44)/.48)));
+  c.save();
+  c.translate(cx,cy);
+  // The turn leads the shoulders and a short nod settles the head.
+  const roll=mix(a.roll,b.roll,ease(t/.76))+Math.sin(2*Math.PI*t)*dip*2;
+  const size=mix(a.size,b.size,travel);
+  c.rotate(roll*Math.PI/180);
+  c.scale(size,size*(1-.032*dip));
+  c.drawImage(head,-94,-180);
+  c.restore();
+  // The thinking pose puts the index finger in front of the cheek.
+  const hand=rig[5];
+  if(a===hand||b===hand){
+   c.save();
+   c.globalAlpha=a===hand?1-weight:weight;
+   c.translate(cx,cy);
+   c.transform(1,0,(hand.anchor-cx)/(885-hand.chin),1+(hand.chin-cy)/(885-hand.chin),0,0);
+   c.translate(-612,-137);
+   c.clip(new Path2D('M582 118Q582 111 588 116L600 138Q608 130 622 137L633 149L628 169L596 172Z'));
+   c.drawImage(sheets[1],578,110,60,65,578,110,60,65);
    c.restore();
   }
  }
- return {count:poses.length,draw};
+ return {count:rig.length,draw};
 }
 
-// Pointer highlights and one-time section entrances are decorative.
 const reduced=matchMedia('(prefers-reduced-motion:reduce)');
 
-// Use one clock for all three placements. Two isolated layers cross-dissolve
-// without dimming shared details. No canvas draws between pose changes.
+// One animation clock serves the hero, launcher and dialog. Each switch
+// plays once, then the canvases rest until the next 4.5 second beat.
 (()=>{
  const hosts=[...all('.donActor')];
- // Only request the independent static copy if the base image fails.
  hosts.forEach(host=>{
   const img=host.querySelector('img');
   function fallback(){
@@ -480,53 +553,82 @@ const reduced=matchMedia('(prefers-reduced-motion:reduce)');
   if(img.complete&&!img.naturalWidth)fallback();
  });
  const original=hosts[0].querySelector('img');
- const delay=4500;
- let frames,layers,loading,timer,pose=0;
- function display(n){
-  const slot=n%2;
-  const master=layers[0][slot];
-  frames.draw(master,n);
-  layers.forEach((pair,i)=>{
-   const dst=pair[slot];
-   if(i){
-    const ctx=dst.getContext('2d');
-    ctx.clearRect(0,0,dst.width,dst.height);
-    ctx.drawImage(master,0,0,dst.width,dst.height);
-   }
-   hosts[i].dataset.pose=n;
-   hosts[i].classList.toggle('alternate',slot===1);
-  });
-  pose=n;
+ // The hero button retains its accessible name while the visual copy
+ // changes at the center of the same animation as Don's posture.
+ const caption=$('#donLine');
+ const messages=[
+  ["Welcome!","What could AI do for your business?"],
+  ["Don’t worry.","We’ve got your back."],
+  ["Relax.","We’ll teach you step by step."],
+  ["Come on,","what are you waiting for?"],
+  ["We’re here to help.","Just ask me!"],
+  ["Not sure what to ask?","We hear that a lot."],
+  ["Need examples?","I can show you a few."],
+  ["Learning AI takes time.","We’ll train you and your team."]
+ ];
+ let message=0;
+ function speak(n,opacity=1){
+  if(message!==n){
+   const [intro,line]=messages[n];
+   caption.firstElementChild.textContent=intro;
+   caption.lastElementChild.textContent=line;
+   message=n;
+  }
+  caption.style.opacity=opacity;
  }
- function schedule(){
-  clearTimeout(timer);
-  if(reduced.matches||document.hidden||document.body.hasAttribute('data-still'))return;
-  timer=setTimeout(()=>{
-   display((pose+1)%frames.count);
-   schedule();
-  },delay);
+ const delay=4500,duration=920;
+ let frames,layers,loading,timer,raf,pose=0;
+ function paint(previous,next,t){
+  const master=layers[0];
+  frames.draw(master,previous,next,t);
+  speak(t<.51?previous:next,Math.min(1,Math.abs(t-.51)/.18));
+  for(const layer of layers.slice(1)){
+   const c=layer.getContext('2d');
+   c.clearRect(0,0,layer.width,layer.height);
+   c.drawImage(master,0,0,layer.width,layer.height);
+  }
+ }
+ function show(n){
+  pose=n;
+  hosts.forEach(el=>el.dataset.pose=n);
+ }
+ function advance(){
+  const previous=pose;
+  show((pose+1)%frames.count);
+  const start=performance.now();
+  function step(now){
+   const t=Math.min(1,Math.max(0,(now-start)/duration));
+   paint(previous,pose,t);
+   raf=t<1?requestAnimationFrame(step):null;
+  }
+  raf=requestAnimationFrame(step);
+  timer=setTimeout(advance,delay);
  }
  function restore(){
-  clearTimeout(timer);
   hosts.forEach(host=>{
-   host.querySelectorAll('canvas').forEach(c=>c.remove());
+   host.querySelector('canvas')?.remove();
    delete host.dataset.pose;
-   host.classList.remove('alternate');
   });
+  speak(0);
   layers=null;
  }
  async function prepare(){
-  const sheets=['don-gestures-1.webp','don-gestures-2.webp'].map(src=>{
+  const sheets=['don-stances-1.webp','don-stances-2.webp'].map(src=>{
    const img=new Image();
    img.src=src;
    return img;
   });
   await Promise.all([original,...sheets].map(img=>img.decode()));
-  if(sheets.some(img=>img.naturalWidth!==1254||img.naturalHeight!==1254))throw new Error('Incomplete gesture sheet');
+  if(sheets.some(img=>img.naturalWidth!==1774||img.naturalHeight!==887))throw new Error('Incomplete pose sheet');
   return donFrames(original,sheets);
  }
  async function sync(){
   clearTimeout(timer);
+  if(raf!=null){
+   cancelAnimationFrame(raf);
+   raf=null;
+   paint(pose,pose,1);
+  }
   if(reduced.matches){restore();return}
   if(document.hidden||document.body.hasAttribute('data-still'))return;
   if(!frames){
@@ -537,17 +639,17 @@ const reduced=matchMedia('(prefers-reduced-motion:reduce)');
    return;
   }
   if(!layers){
-   layers=hosts.map((host,i)=>[0,1].map(()=>{
+   layers=hosts.map((host,i)=>{
     const cv=document.createElement('canvas');
-    cv.width=[820,340,720][i];
+    cv.width=i===1?300:600;
     cv.height=cv.width*1.5;
     cv.setAttribute('aria-hidden','true');
     host.append(cv);
     return cv;
-   }));
-   try{display(0)}catch{restore();return}
+   });
+   try{paint(0,0,1);show(0)}catch{restore();return}
   }
-  schedule();
+  timer=setTimeout(advance,delay);
  }
  document.addEventListener('visibilitychange',sync);
  reduced.addEventListener('change',sync);

@@ -268,10 +268,15 @@ body[data-still] #guideMotion path+path{display:inline}
 @media(min-width:761px) and (max-width:1160px){
  #ask .donActor,.padLight{left:72%}
 }
-.donActor canvas{position:absolute;inset:0;pointer-events:none;opacity:0;mix-blend-mode:plus-lighter;transition:opacity .62s cubic-bezier(.72,0,.28,1)}
-.donActor canvas:first-of-type{opacity:1}
-.donActor.alternate canvas:first-of-type{opacity:0}
-.donActor.alternate canvas:last-of-type{opacity:1}
+.donActor canvas{position:absolute;inset:0;pointer-events:none}
+#ask .speech{margin-right:20px;width:clamp(224px,18vw,268px);white-space:normal}
+#donLine{display:grid;align-content:center;gap:.18em;min-height:3.18lh;text-wrap:balance}
+#donLine b{color:var(--aqua);font-weight:700}
+#ask .donActor,#ask .padLight{margin-left:8px}
+@media(max-width:1080px){#ask .speech{width:208px}}
+@media(max-width:930px){#ask .speech{margin-right:12px;width:157px}#donLine{min-height:4.18lh}}
+@media(max-width:760px){#ask .speech{width:clamp(141px,43vw,202px)}}
+@media(max-width:390px){#donLine{font-size:14px}}
 @media(max-width:700px),(max-height:540px){
  #guide .chatHost{display:block;position:relative;inset:auto;flex:0 0 62px;height:62px;overflow:hidden;border-radius:16px;background:linear-gradient(155deg,#24547c,#091626)}
  .chatHost .donActor{width:135%;height:auto;top:2px}
