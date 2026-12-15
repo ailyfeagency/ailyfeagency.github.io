@@ -18,10 +18,9 @@ h2{font-size:clamp(38px,4.2vw,66px);margin:0 0 24px}
 .wrap{width:min(86%,1280px);margin:auto}
 .i{display:inline-block;width:1.3em;height:1.3em;fill:none;stroke:currentColor;stroke-linejoin:round;stroke-linecap:round;stroke-width:1.8;flex:none}
 header{position:sticky;top:0;z-index:10;border-bottom:1px solid #a4caed20;background:#050c19ed;backdrop-filter:blur(20px)}
-.bar,.logo,nav,.actions,.btn,.text,.tag,footer>.wrap,.toolbar,.chatTop,#ask{display:flex;align-items:center}
+.bar,.logo,nav,.actions,.btn,.text,.tag,footer>.wrap,.toolbar,.chatTop{display:flex;align-items:center}
 .bar{height:88px;justify-content:space-between;gap:20px}
-.logo{gap:10px;font:700 28px/.98 var(--display);letter-spacing:-.05em;white-space:nowrap}
-.logo small{display:block;font:750 10px/1 Manrope;letter-spacing:.43em;text-transform:uppercase;color:var(--aqua);margin:6px 0 0 2px}
+.logo{flex:none}
 nav{gap:clamp(20px,3vw,48px);font-size:15px;color:#dde7f4;font-weight:650}
 #menu{display:none}
 .btn,.text{display:inline-flex;justify-content:center;gap:14px;font-weight:750;font-size:16px}
@@ -84,16 +83,14 @@ small{color:var(--muted);font-size:13px}
 .answers details{border-bottom:1px solid #34445b}
 .answers summary{display:flex;gap:20px;align-items:center;justify-content:space-between;font-weight:700;font-size:18px;padding:20px 0}
 .answers summary:after{content:'+';color:var(--aqua);font-size:24px}
-.answers details[open] summary:after{content:'âˆ’'}
+.answers details[open] summary:after{content:'−'}
 #contact{text-align:center;background:radial-gradient(ellipse at 50% 95%,#11324a70,transparent 63%)}
 .email{display:block;text-decoration:underline;text-underline-offset:4px;color:var(--aqua);margin-top:20px;overflow-wrap:anywhere}
 footer{border-top:1px solid var(--line)}
 footer>.wrap{color:var(--muted);gap:32px;font-size:14px;padding:38px 0 110px;flex-wrap:wrap}
 footer .logo{margin-right:auto;color:white}
-#ask{position:fixed;z-index:8;right:24px;bottom:22px;border-radius:50px;border:1px solid #49cbbb92;background:#0d2035;gap:12px;padding:5px 18px 5px 5px;font-size:16px;font-weight:750;box-shadow:0 10px 35px #0008}
 .face{width:56px;height:56px;border-radius:50%;overflow:hidden;display:block;background:linear-gradient(140deg,#5befd6,#274780);flex:none}
 .face img{width:156%;margin:-1% 0 0 -22%}
-#ask .i{color:var(--aqua)}
 body:has(dialog[open]){overflow:hidden}
 dialog{background:#0a1729;color:var(--ice);width:min(92vw,530px);padding:34px;border-radius:19px;border:1px solid #345069;max-height:90dvh;overscroll-behavior:contain}
 dialog::backdrop{background:#000912b5;backdrop-filter:blur(6px)}
@@ -115,17 +112,6 @@ dialog .actions{margin:20px 0}
 #question button{position:absolute;right:0;inset-block:0;width:46px;color:var(--aqua)}
 #guide .text{font-size:13px}
 #log:has(p:only-child){height:auto;min-height:0}
-#ask.compact{font-size:0;gap:0;padding:4px}
-#ask.compact svg{display:none}
-#ask.compact .face{width:49px;height:49px}
-#ask.compact:after{content:'';position:absolute;right:0;bottom:0;width:16px;height:16px;border-radius:100%;background:var(--aqua);border:3px solid var(--navy)}
-@media(min-width:761px){#ask.compact{right:7px;bottom:32px}}
-@media(min-width:1160px){
- #ask.compact{right:9px;background:#102944;padding:3px;box-shadow:0 0 0 1px #36d9cf65,0 4px 32px #0009}
- #ask.compact .face{width:60px;height:60px}
- #ask.compact:after{content:"Ask Don";width:72px;height:auto;border:0;border-radius:14px;font:800 12px/24px Manrope;bottom:-16px;left:50%;transform:translateX(-50%);color:#092534}
-}
-@media(max-width:1159px){#ask.compact:after{content:"?";font:bold 13px/16px Manrope;color:#072133}}
 @media(max-height:530px){#guide[open]{display:block}#guide>*{margin-bottom:10px}}
 @media(min-width:761px) and (max-width:800px){.pitch>p:not(.tag){max-width:20em}}
 @media(max-width:1080px){
@@ -143,7 +129,7 @@ h1{font-size:6.65vw}.pitch>p:not(.tag){font-size:17px;max-width:21em}.pitch .btn
 .work{gap:2%}#steps button{padding:10px;gap:9px;font-size:15px}
 }
 @media(max-width:760px){
-.wrap{width:89%}.bar{gap:9px;height:70px}.logo{font-size:22px;gap:6px}.logo small{font-size:8px;margin-top:4px}.logo img{width:39px}.small{font-size:14px;padding:8px 13px;min-height:40px;gap:7px}
+.wrap{width:89%}.bar{gap:9px;height:70px}.small{font-size:14px;padding:8px 13px;min-height:40px;gap:7px}
 #menu{width:32px}
 .stage{display:block;padding:55px 0 0}.pitch{text-align:center}.tag{font-size:10px;gap:10px;margin-bottom:18px}.pitch .tag,.pitch .actions{justify-content:center}
 h1{font-size:clamp(40px,11vw,65px)}
@@ -152,7 +138,7 @@ h1{font-size:clamp(40px,11vw,65px)}
 .split,#faq .split,.work{grid-template-columns:1fr;gap:32px}.split p:not(.tag),.intro{font-size:16px}.section{padding-block:64px}
 .switch{justify-content:space-between}.switch button{font-size:14px;padding:16px 6px}
 .work{padding:15px;gap:15px}#steps{gap:1px}#steps button{padding:6px 10px}.screen{min-height:265px}.screen h3{font-size:25px}
-footer>.wrap{gap:16px}footer .logo{width:100%}#ask{right:12px;bottom:13px;gap:8px;font-size:14px;padding:4px 13px 4px 4px}.face{width:47px;height:47px}
+footer>.wrap{gap:16px}footer .logo{width:100%}.face{width:47px;height:47px}
 dialog{padding:23px}#guide{margin:auto auto 12px;max-height:94dvh;padding:16px}
 }
 @media(max-width:410px){
