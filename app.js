@@ -44,12 +44,33 @@ const paths=[
  ['Assign a roadmap','New hire record','A coordinator joins','The role selects an approved training checklist, the correct resource library and an assigned mentor.'],
  ['Guide the next step','Training assistant','The right lesson appears','A new coordinator asks how to log a lead. The assistant points to the approved tutorial. The coordinator marks it complete.'],
  ['Notify the mentor','Manager review','A mentor gets the update','The system records completion once, checks who is currently assigned and alerts that mentor. A person decides when the new hire is ready.']
+ ],
+ [
+ ['Read the ticket','Support inbox','A delivery is late','A customer wants to know why a parcel hasn’t arrived. The system identifies an order reference and checks for an open ticket.'],
+ ['Find the right policy','Support assistant','The tracking link has expired','The assistant pulls the current delivery policy and drafts a reply. It flags the missing tracking update so nobody has to guess a delivery date.'],
+ ['Handle the exception','Service desk','A teammate takes over','The agent checks with the carrier and reviews the message before sending it. The customer’s next reply stays with the same ticket.']
+ ],
+ [
+ ['Capture preferences','Booking request','A client needs a new time','A client asks to move a Tuesday appointment to Friday afternoon. The assistant identifies the day, time range and service.'],
+ ['Compare calendars','Availability check','Two times fit','The workflow checks service length, staff availability and the travel buffer. It prepares two options without moving the original appointment.'],
+ ['Confirm the change','Scheduling team','The client picks a slot','A coordinator confirms the choice, checks availability again and updates the calendar. Only then does the reminder schedule change.']
+ ],
+ [
+ ['Collect updates','Weekly reporting','Three lists come together','Every Friday the workflow combines open orders, overdue tasks and support requests into a draft operations report.'],
+ ['Flag changes','Reporting assistant','A pattern needs attention','Four overdue jobs have the same missing part. The assistant groups them together and links each observation to a source record.'],
+ ['Check and circulate','Operations lead','A manager adds context','A manager verifies the figures, adds the expected shipment date and assigns a follow-up. The approved summary goes to the team.']
  ]
 ];
+const nodeSymbols={"mail":"<svg class=\"i\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M3 5h18v14H3zM3 5l9 8 9-8\"/></svg>","people":"<svg class=\"i\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M16 20v-2a6 6 0 0 0-12 0v2M14 7a4 4 0 1 1-8 0 4 4 0 0 1 8 0ZM16 12l2 2 4-5\"/></svg>","file":"<svg class=\"i\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M5 3h10l4 4v14H5zM9 11h6M9 15h5M14 3v5h5\"/></svg>","cal":"<svg class=\"i\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M3 5h18v16H3zM7 3v4M17 3v4M3 10h18M9 15l2 2 4-4\"/></svg>","bot":"<svg class=\"i\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M4 7h16v13H4zM12 7V3M10 3h4M9 12v1M15 12v1M10 16h4M2 12v3M22 12v3\"/></svg>","list":"<svg class=\"i\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M10 6h11M10 12h11M10 18h11M3 5l2 2 2-3M3 11l2 2 2-3M3 17l2 2 2-3\"/></svg>","audit":"<svg class=\"i\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M17 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0Zm-2 5 6 6M7 11l2-2 2 2 2-3\"/></svg>","chat":"<svg class=\"i\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M21 11a9 9 0 0 1-13 8L3 21l1.5-5A9 9 0 1 1 21 11ZM8 11h.1M12 11h.1M16 11h.1\"/></svg>","send":"<svg class=\"i\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"m3 3 18 9-18 9 3-9zM6 12h14\"/></svg>","build":"<svg class=\"i\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"m12 2 10 5-10 5L2 7zM2 12l10 5 10-5M2 17l10 5 10-5\"/></svg>"};
+const routes=[['mail','bot','people'],['file','audit','people'],['list','bot','people'],['chat','audit','people'],['mail','cal','people'],['build','audit','send']];
 const switches=all('.switch button');
 let path=0,stage=0;
 function step(n){
  stage=n;
+ all('.route span').forEach((el,i)=>{
+  el.classList.toggle('lit',i<=n);
+  el.classList.toggle('now',i===n);
+ });
  all('#steps button').forEach((b,i)=>b.setAttribute('aria-pressed',String(n===i)));
  const [,who,title,desc]=paths[path][n];
  $('#result').innerHTML='<small>'+who+'</small><h3>'+title+'</h3><p>'+desc+'</p>';
@@ -57,6 +78,7 @@ function step(n){
 }
 function choose(n){
  path=n;
+ $('.route').innerHTML=routes[n].map(key=>'<span>'+nodeSymbols[key]+'</span>').join('');
  switches.forEach((b,i)=>b.setAttribute('aria-pressed',String(n===i)));
  $('#steps').replaceChildren();
  paths[path].forEach(([label],i)=>{
@@ -70,21 +92,104 @@ function choose(n){
 switches.forEach((b,i)=>b.onclick=()=>choose(i));
 $('#next').onclick=()=>step((stage+1)%3);
 choose(0);
+// Visitors choose the format. Changing formats always pauses playback.
+const formats=all('.formats button'), pieces=all('.piece');
+const captions=[
+ ['Open house invitation','Warm window light puts the morning spread at the center of an invitation.'],
+ ['Social video · 9 sec','A dusting of sugar on fresh berry tarts makes a short, silent clip for a social feed.'],
+ ['Background music · 30 sec','An upbeat acoustic track for the bakery’s event reel.'],
+ ['Brand concept','A maple leaf and a stalk of wheat give the bakery a mark for bags, menus and signs.']
+];
+let currentFormat=0;
+function feature(n){
+ currentFormat=(n+formats.length)%formats.length;
+ formats.forEach((button,i)=>button.setAttribute('aria-pressed',String(i===currentFormat)));
+ pieces.forEach((piece,i)=>{
+  piece.hidden=i!==currentFormat;
+  if(piece.hidden)piece.querySelectorAll('audio').forEach(media=>media.pause());
+  if(piece.hidden&&piece.tagName==='VIDEO')piece.pause();
+ });
+ const [name,description]=captions[currentFormat];
+ $('.caption strong').textContent=name;
+ $('.caption p').textContent=description;
+ $('.browse b').textContent='0'+(currentFormat+1);
+}
+formats.forEach((button,i)=>{
+ button.onclick=()=>feature(i);
+ button.onkeydown=e=>{
+  if(e.key!=='ArrowRight'&&e.key!=='ArrowLeft')return;
+  e.preventDefault();
+  feature(i+(e.key==='ArrowRight'?1:-1));
+  formats[currentFormat].focus();
+ };
+});
+$('.browse button').onclick=()=>feature(currentFormat-1);
+$('.browse button+button').onclick=()=>feature(currentFormat+1);
+feature(0);
+const sound=$('.soundtrack audio'),bars=$('.soundBars');
+for(let i=0;i<52;i++){
+ const bar=document.createElement('i');
+ bar.style.height=(12+73*Math.abs(Math.sin(i*.254)*Math.cos(i*.72))+11*Math.sin(i*3.65))+'%';
+ bar.style.animationDelay=-i*.137+'s';
+ bars.append(bar);
+}
+sound.onplaying=()=>bars.classList.add('playing');
+sound.onpause=sound.onended=sound.onwaiting=()=>bars.classList.remove('playing');
+
 const samples=[
  'Hi Sam! A quick reminder that your cut and color is tomorrow at 2 pm. If you need to change your time, just reply here. See you soon!',
  '0–3 sec   Show the finished look in daylight.\n4–9 sec   Demonstrate one pump of styling serum on damp hair.\n10–15 sec   Reveal the result and invite viewers to ask their stylist.',
- '1. Meet your mentor and set a first-week goal.\n2. Walk through a sample customer handoff.\n3. Practice with a teammate and schedule a check-in.'
+ '1. Meet your mentor and set a first-week goal.\n2. Walk through a sample customer handoff.\n3. Practice with a teammate and schedule a check-in.',
+ 'Hi Taylor, I’d like to introduce Jamie, who helps local retailers keep track of supplier orders. Would you be open to a short call next week?',
+ 'Thanks for calling the studio. Please leave your name, number and preferred appointment day. We’ll call back to help you find a time.',
+ 'Headline — Meet your new stylist.\nVisual — A close-up of the finished cut against a warm, neutral wall.\nAction — Leave space below the image for the booking link.'
 ];
 $('#sample').onchange=()=>$('#sampleOut').textContent=samples[$('#sample').selectedIndex];
 $('#sample').onchange();
 
+
+const frequency=$('#frequency'), minutes=$('#minutes'), share=$('#share');
+const attach=$('#includeScenario'), scenarioLabel=$('#scenarioLabel');
+const timeLabel=n=>{
+ const total=Math.round(n);
+ if(n>0&&!total)return 'Under 1 min';
+ const h=Math.floor(total/60),m=total%60;
+ return [h?h+' hr':'',m||!h?m+' min':''].filter(Boolean).join(' ');
+};
+function refreshEstimate(){
+ const count=Number(frequency.value),length=Number(minutes.value),percent=Number(share.value);
+ const total=count*length,back=total*percent/100;
+ $('#qty').value=count;
+ $('#duration').value=length;
+ $('#percent').value=percent+'%';
+ $('#today').textContent=timeLabel(total);
+ $('#saved').textContent=timeLabel(back);
+ $('.meter span').style.width=percent+'%';
+ for(const range of [frequency,minutes,share])range.style.setProperty('--progress',100*(range.value-range.min)/(range.max-range.min)+'%');
+ return count+' tasks per week at '+length+' min each. A '+percent+'% reduction would free up '+timeLabel(back)+' each week.';
+}
+[frequency,minutes,share].forEach(r=>r.oninput=refreshEstimate);
+refreshEstimate();
+$('#sendCalc').onclick=()=>talk('AI audit',true);
+all('.guideCard').forEach(card=>{
+ const sheet=document.getElementById(card.dataset.open);
+ const boxes=[...sheet.querySelectorAll('input')];
+ function report(){sheet.querySelector('small').textContent=boxes.filter(b=>b.checked).length+' of '+boxes.length+' checked · Resets on reload'}
+ sheet.onchange=report;
+ sheet.querySelector('.clear').onclick=()=>{boxes.forEach(b=>b.checked=false);report()};
+ card.onclick=()=>sheet.showModal();
+});
+
 const mail='ailyfeagency@gmail.com',interest=$('#interest'),task=$('#task'),statusLine=$('#status'),hint=statusLine.textContent;
 function draft(){
  const subject=interest.value+' — website inquiry';
- const body='Hello AI Lyfe Agency,\n\nI’m interested in '+['exploring AI for my business','an AI audit','AI automation','AI implementation','a branded AI Studio'][interest.selectedIndex]+'.\n\n'+(task.value.trim()||'Could we arrange a conversation about the first steps?')+'\n\nThank you!';
+ const body='Hello AI Lyfe Agency,\n\nI’m interested in '+['exploring AI for my business','an AI audit','AI automation','AI implementation','a branded AI Studio'][interest.selectedIndex]+'.\n\n'+(attach.checked?'My time estimate — '+refreshEstimate()+'\n\n':'')+(task.value.trim()||'Could we arrange a conversation about the first steps?')+'\n\nThank you!';
  return {subject,body};
 }
-function talk(topic){
+function talk(topic,withEstimate=false){
+ attach.checked=withEstimate;
+ scenarioLabel.hidden=!withEstimate;
+ if(withEstimate)scenarioLabel.querySelector('span').textContent='Include this estimate — '+refreshEstimate();
  if($('#guide').open)$('#guide').close();
  interest.selectedIndex=Math.max(0,[...interest.options].findIndex(o=>o.value===topic));
  statusLine.textContent=hint;
@@ -116,7 +221,10 @@ $('#copy').onclick=async()=>{
 
 const guide=$('#guide'),log=$('#log'),query=$('#query'),welcome=log.firstElementChild.cloneNode(true);
 const topics=[
- [/estimate time|calculate|time spent|^hours?$/,'Try typing “15 minutes, 12 times a week” with your own numbers. I’ll estimate how much time that task takes.',['AI audit','Examples']],
+ [/scheduling|schedule|reminders?|appointments?/,'We can turn a request into a few available time slots and keep your team in control of the final booking.',['View scheduling','Request an audit']],
+ [/reports?|summari[ez]/,'A report workflow can collect updates, flag missing data and prepare a summary with links for a manager to verify.',['View reports','Request an audit']],
+ [/support|tickets?/,'A support assistant can find the right policy and prepare a reply. When it lacks a reliable answer it can hand the ticket to your team.',['View support','Request an audit']],
+ [/estimate time|calculate|time spent|^hours?$/,'Try typing “15 minutes, 12 times a week” with your own numbers. I’ll estimate how much time that task takes.',['Time calculator','AI audit','Examples']],
  [/price|pricing|cost|budget|quote|how much|fee|expensive/,'Pricing depends on the number of steps, connections and people involved. Tell us how often the task happens and which tools you use so the team can scope a pilot.',['Contact the team','How long?']],
  [/how long|timeline|time frame|duration|weeks|months/,'A single handoff takes less work than a system spanning multiple departments. We’ll check access, test cases and approvals before agreeing on dates.',['Request an audit','Contact the team']],
  [/privacy|data|safe|secure|security|sensitive|confidential/,'This guide matches topics in your browser. It doesn’t send your questions to the agency. Please use general examples only. For a project, we agree on access and human review first.',['What is an audit?','Contact the team']],
@@ -155,10 +263,10 @@ function answer(t){
   say(t,'user');say('I’ll open the inquiry form so you can prepare an email. Review it before sending.');
   return talk(key==='request an audit'?'AI audit':'');
  }
- const destination=['view sales leads','view invoices','view onboarding','see studio preview'].indexOf(key);
+ const destination=['view sales leads','view invoices','view onboarding','view support','view scheduling','view reports','see studio preview','time calculator'].indexOf(key);
  if(destination!==-1){
-  guide.close();if(destination<3)choose(destination);
-  const target=destination===3?$('#studio'):$('#workflow');
+  guide.close();if(destination<paths.length)choose(destination);
+  const target=destination===paths.length?$('#studio'):destination===paths.length+1?$('#calculator'):$('#workflow');
   target.tabIndex=-1;target.focus({preventScroll:true});target.scrollIntoView();return;
  }
  say(t,'user');
