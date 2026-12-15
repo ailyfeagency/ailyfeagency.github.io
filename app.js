@@ -399,9 +399,14 @@ $('#reset').onclick=reset;
 all('[data-chat]').forEach(b=>b.onclick=()=>{guide.showModal();if(log.children.length===1)log.scrollTop=0;if(!matchMedia('(pointer:coarse)').matches)query.focus({preventScroll:true})});
 $('#question').onsubmit=e=>{e.preventDefault();const q=query.value;query.value='';answer(q)};
 
+// Each step shows an example in place, keeping the rest of the roadmap still.
+all('.road button').forEach(button=>{
+ button.onclick=()=>button.setAttribute('aria-expanded',String(button.getAttribute('aria-expanded')!=='true'));
+});
+
 // Pointer highlights and one-time section entrances are decorative.
 const reduced=matchMedia('(prefers-reduced-motion:reduce)');
-all('.offering,.guideCard').forEach(card=>{
+all('.offering,.guideCard,.road li').forEach(card=>{
  card.addEventListener('pointermove',e=>{
   if(reduced.matches||e.pointerType!=='mouse')return;
   const box=card.getBoundingClientRect();

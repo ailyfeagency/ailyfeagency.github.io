@@ -247,10 +247,8 @@ summary::-webkit-details-marker{display:none}
 #scenarioLabel input,.sheet input{padding:0;width:19px;height:19px;flex:none;margin:3px 0;accent-color:var(--aqua)}
 /* Roadmap, workspace, team */
 .road{grid-template-columns:repeat(4,minmax(0,1fr));list-style:none;padding:0;margin:46px 0 0;counter-reset:step}
-.road li{position:relative;display:flex;flex-direction:column;padding:clamp(22px,2vw,33px);padding-top:78px;background:linear-gradient(152deg,#152e48,#091525 86%)}
-.num{position:absolute;font:700 86px/1 var(--display);color:#86d4ff;top:0;left:8%;opacity:.22;letter-spacing:-.08em;mask-image:linear-gradient(#000 26%,transparent 93%)}
+.road li{display:flex;flex-direction:column}
 .road h3{font-size:clamp(22px,1.7vw,26px)}
-.road p{margin:14px 0 22px}
 .road small{color:var(--aqua);font-size:14px;display:flex;align-items:center;gap:8px;margin-top:auto;padding-top:15px;border-top:1px solid var(--line)}
 .capabilities{display:grid;gap:16px;margin-bottom:28px}
 .capabilities>div{display:flex;align-items:center;gap:16px;color:var(--muted);font-size:15px}
@@ -319,8 +317,7 @@ footer>.wrap{align-items:flex-start;padding:55px 0 75px}
  .more{margin-top:16px;padding-top:14px}
  .guideCard{gap:7px 14px}.guideCard>svg{grid-row:1;width:32px;height:32px}.guideCard>span{grid-column:1/-1}
  .guideCard>span:not(.text){margin-top:10px}
- .road{grid-template-columns:1fr;gap:12px;margin-top:24px}.road li{padding:22px}.num{position:static;opacity:1;mask-image:none;font-size:16px;color:var(--sky);letter-spacing:.08em;margin-bottom:10px}
- .road p{margin:10px 0 14px}.road small{padding-top:10px}
+ .road{grid-template-columns:1fr}
  .control label{font-size:15px}
  .totals{font-size:13px}.calc .text{font-size:14px;text-align:left}.switch button{font-size:14px}.switch{padding:0 4px}
  .answers summary{gap:10px}.intro,.desc,.offerBody,.road p{font-size:15px}
