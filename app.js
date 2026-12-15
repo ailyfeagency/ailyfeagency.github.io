@@ -467,15 +467,17 @@ function donFrames(original,sheets){
   return {anchor,chin:y+top,roll,size,kx,ky,enter,exit,leg,fixed,paint};
  });
  const mix=(a,b,t)=>a+(b-a)*t;
+ // Start and finish each motion at rest.
  function ease(t){
-  t=Math.max(0,Math.min(1,t));
-  return t*t*(3-2*t);
+  return .5-.5*Math.cos(Math.PI*Math.max(0,Math.min(1,t)));
  }
  function draw(canvas,from,to,t){
   const c=canvas.getContext('2d');
   const a=rig[from],b=rig[to];
-  const travel=ease((t-.06)/.84);
-  const weight=ease((t-.405)/.21);
+  // Use the whole transition for the weight shift. Keep the two silhouettes
+  // overlapping only around the midpoint so the face and hands stay readable.
+  const travel=ease(t);
+  const weight=ease((t-.38)/.24);
   const dip=Math.sin(Math.PI*travel);
   const cx=mix(a.anchor,b.anchor,travel);
   const cy=mix(a.chin,b.chin,travel)+dip*9;
@@ -484,7 +486,7 @@ function donFrames(original,sheets){
    if(opacity===0)return;
    ctx.clearRect(0,0,600,900);
    const turn=swing*Math.PI/180;
-   if(Math.abs(turn)<.002)p.paint();
+   if(!turn)p.paint();
    else{
     ctx.save();
     ctx.clip(p.fixed,'evenodd');
@@ -510,12 +512,12 @@ function donFrames(original,sheets){
    c.drawImage(layer,-p.anchor,-885);
    c.restore();
   }
-  body(a,1-weight,a.exit*ease((t-.10)/.47));
-  body(b,weight,b.enter*(1-ease((t-.44)/.48)));
+  body(a,1-weight,a.exit*ease((t-.045)/.53));
+  body(b,weight,b.enter*(1-ease((t-.425)/.53)));
   c.save();
   c.translate(cx,cy);
   // The turn leads the shoulders and a short nod settles the head.
-  const roll=mix(a.roll,b.roll,ease(t/.76))+Math.sin(2*Math.PI*t)*dip*2;
+  const roll=mix(a.roll,b.roll,ease(t/.91))+Math.sin(2*Math.PI*t)*dip*1.25;
   const size=mix(a.size,b.size,travel);
   c.rotate(roll*Math.PI/180);
   c.scale(size,size*(1-.032*dip));
@@ -523,9 +525,9 @@ function donFrames(original,sheets){
   c.restore();
   // The thinking pose puts the index finger in front of the cheek.
   const hand=rig[5];
-  if(a===hand||b===hand){
+  if((a===hand&&weight<1)||b===hand){
    c.save();
-   c.globalAlpha=a===hand?1-weight:weight;
+   c.globalAlpha=a===b?1:a===hand?1-weight:weight;
    c.translate(cx,cy);
    c.transform(1,0,(hand.anchor-cx)/(885-hand.chin),1+(hand.chin-cy)/(885-hand.chin),0,0);
    c.translate(-612,-137);
@@ -576,12 +578,15 @@ const reduced=matchMedia('(prefers-reduced-motion:reduce)');
   }
   caption.style.opacity=opacity;
  }
- const delay=4500,duration=920;
+ // The 4.5 s cadence is independent of the 1.84 s movement.
+ const delay=4500,duration=1840;
  let frames,layers,loading,timer,raf,pose=0;
  function paint(previous,next,t){
   const master=layers[0];
   frames.draw(master,previous,next,t);
-  speak(t<.51?previous:next,Math.min(1,Math.abs(t-.51)/.18));
+  // Ease the copy out and in without fading the Ask Don button.
+  const fade=Math.min(1,Math.abs(t-.5)/.14);
+  speak(t<.5?previous:next,fade*fade*(3-2*fade));
   for(const layer of layers.slice(1)){
    const c=layer.getContext('2d');
    c.clearRect(0,0,layer.width,layer.height);
