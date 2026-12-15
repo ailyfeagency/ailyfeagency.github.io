@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AI Lyfe Agency | AI Audits, Automation &amp; Implementation</title>
+<meta name="description" content="AI Lyfe Agency helps businesses find repetitive work, connect their tools and implement practical AI systems. Explore a sample workflow or request an AI audit.">
+<meta name="theme-color" content="#050c19">
+<link rel="canonical" href="https://ailyfeagency.github.io/">
+<link rel="icon" href="mark.svg"><link rel="preload" href="space-grotesk.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="site.css">
+<script defer src="orb.js"></script><script defer src="app.js"></script>
+</head>
+<body id="top">
+<a href="#main" class="skip">Skip to content</a>
+<header><div class="wrap bar"><a class="logo" href="#top" aria-label="AI Lyfe Agency home"><img src="mark.svg" width="49" height="46" alt=""><span>AI Lyfe<small>Agency</small></span></a>
+<nav id="nav" aria-label="Main"><a href="#services">Services</a><a href="#workflow">How it works</a><a href="#studio">AI Studio</a><a href="#about">About us</a><a href="#faq">FAQ</a></nav>
+<button class="btn small" data-talk>Let’s talk <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></button>
+<button id="menu" aria-label="Toggle navigation" aria-expanded="false" aria-controls="nav"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8h18M3 16h18"/></svg></button></div></header>
+<main id="main">
+<section class="hero">
+<div class="wrap stage">
+<div class="pitch">
+<p class="tag">AI consulting & development</p>
+<h1>Less busywork.<br><span>More business.</span></h1>
+<p>We audit how your team works, automate repetitive tasks and build AI tools that fit your business.</p>
+<div class="actions"><button class="btn" data-talk="AI audit">Request an AI audit <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></button><a class="btn ghost" href="#workflow"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 7v10l8-5z"/></svg> See how it works</a></div>
+</div>
+<div class="art" aria-hidden="true"><canvas id="light" width="800" height="800"></canvas><div class="orbit"><b></b><b></b></div><div class="orbit second"><b></b></div></div>
+</div></section>
+<section id="services" class="wrap"><h2 class="sr">Our services</h2><div class="services">
+<details><summary><span class="glyph"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M17 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0Zm-2 5 6 6M7 11l2-2 2 2 2-3"/></svg></span><span class="turn"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></span><strong>AI audits</strong><span>Find the repetitive tasks costing your team time and rank the best places to start.</span></summary><p>We walk through a task with the people doing it. We check volume, wait times, accuracy and sensitive data. You get a ranked list of opportunities and a plan for a small pilot.</p><button class="text" data-talk="AI audit">Discuss AI audits <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></button></details>
+<details><summary><span class="glyph"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5a3 3 0 1 1-6 0 3 3 0 0 1 6 0ZM21 19a3 3 0 1 1-6 0 3 3 0 0 1 6 0ZM9 5h8.5a3.5 3.5 0 0 1 0 7h-11a3.5 3.5 0 0 0 0 7H15"/></svg></span><span class="turn"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></span><strong>AI automation</strong><span>Connect your inbox, forms and business tools so work moves between them automatically.</span></summary><p>A new inquiry can become a customer record, a draft reply and a follow-up task. We map exceptions and agree on when the system needs a person to step in.</p><button class="text" data-talk="AI automation">Discuss AI automation <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></button></details>
+<details><summary><span class="glyph"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2 10 5-10 5L2 7zM2 12l10 5 10-5M2 17l10 5 10-5"/></svg></span><span class="turn"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></span><strong>AI implementation</strong><span>Put AI into daily use with custom tools, team training and hands-on support.</span></summary><p>We build around your existing tools, test with representative examples and train your team. You get a working system, instructions and a way to check the results.</p><button class="text" data-talk="AI implementation">Discuss AI implementation <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></button></details>
+</div></section>
+<section id="workflow" class="wrap section">
+<p class="tag">How it works</p><h2>Follow one task through.</h2>
+<p class="intro">Choose a sample workflow and step through what the software handles and where a person makes the call.</p>
+<div class="demo">
+<div class="switch" role="group" aria-label="Sample workflow"><button aria-pressed="true">Sales leads</button><button aria-pressed="false">Invoices</button><button aria-pressed="false">Onboarding</button></div>
+<div class="work"><div id="steps" role="group" aria-label="Workflow step"></div>
+<div class="screen"><div id="result" aria-live="polite"></div><button id="next" class="text">Next step <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></button></div></div>
+</div>
+</section>
+<section id="studio" class="tint"><div class="wrap section split">
+<div><p class="tag">AI Studio</p><h2>Your brand.<br>Your AI Studio.</h2><p>A single workspace where your team can write, create images, plan videos and build presentations. We tailor the tools, examples and on-screen guide to the way you work.</p><button class="btn ghost" data-talk="Branded AI Studio">Discuss a Studio <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></button></div>
+<div class="example"><div class="toolbar"><img alt="" src="mark.svg" width="28">Studio preview</div>
+<label for="sample">Try a sample task</label><select id="sample"><option>Write a salon reminder</option><option>Plan a product video</option><option>Outline an onboarding deck</option></select>
+<div id="sampleOut" aria-live="polite"></div><small>Prepared examples · No live generation</small>
+</div></div></section>
+<section id="about" class="wrap section split">
+<div class="portrait"><img src="don.webp" alt="Illustration of Don Martin in a navy blazer" loading="lazy"></div>
+<div><p class="tag">About us</p><h2>Meet Don Martin.</h2><p>Don leads client relationships at AI Lyfe Agency. His first question is simple. Which task would you most like to take off your team’s plate?</p><p>Dan Herlehy leads AI and technology. Together, we turn that answer into a working pilot, test it with your team and decide what’s worth expanding.</p><button class="text" data-chat><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 11a9 9 0 0 1-13 8L3 21l1.5-5A9 9 0 1 1 21 11ZM8 11h.1M12 11h.1M16 11h.1"/></svg> Ask Don’s virtual guide</button></div>
+</section>
+<section class="tint" id="faq"><div class="wrap section split"><div><p class="tag">FAQ</p><h2>Before we start.</h2></div><div class="answers"><details><summary>How do I know if my business is ready for AI?</summary><p>Pick a task people repeat every week. If you can show us a typical example and explain what a good result looks like, we can start there. Sometimes fixing the process first is the best use of time.</p></details><details><summary>What happens during an AI audit?</summary><p>We map a workflow, check where people wait or retype information, and estimate the effort and risks of changing it. You get priorities, a proposed first project and measures to track before and after.</p></details><details><summary>Can you work with the software we already use?</summary><p>We start with your current tools. We check which connections they support, what access is available and whether a reliable handoff is possible before proposing a build.</p></details><details><summary>What does a project cost, and how long does it take?</summary><p>Scope depends on the workflow, integrations, data requirements and training. Share a short description of one task. We’ll discuss what a pilot would include, the timeline and costs before work starts.</p></details><details><summary>Who controls what AI can see or send?</summary><p>We work with you to define access, approval and retention rules. For example, a system can prepare a customer reply and leave the decision to send it with your team. Please keep sensitive records out of the site chat and inquiry.</p></details></div></div></section>
+<section id="contact" class="wrap section"><h2>What’s taking up your time?</h2><p>Tell us about one task you’d like to change.</p><button class="btn" data-talk>Start a conversation <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></button><a class="email" href="mailto:ailyfeagency@gmail.com">ailyfeagency@gmail.com</a></section>
+</main>
+<footer><div class="wrap"><a class="logo" href="#top" aria-label="AI Lyfe Agency home"><img src="mark.svg" width="49" height="46" alt=""><span>AI Lyfe<small>Agency</small></span></a><span>© 2026 AI Lyfe Agency</span><button class="text" id="privacyBtn">Privacy</button><a href="#top">Back to top ↑</a></div></footer>
+<button data-chat id="ask" aria-label="Ask Don, virtual guide"><span class="face"><img alt="" src="don.webp"></span>Ask Don <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 11a9 9 0 0 1-13 8L3 21l1.5-5A9 9 0 1 1 21 11ZM8 11h.1M12 11h.1M16 11h.1"/></svg></button>
+<dialog id="inquiry" aria-labelledby="subject">
+<p class="tag">Get in touch</p><h2 id="subject">Let’s talk.</h2>
+<p>Prepare a short email for our team. Please leave out private records and passwords.</p>
+<form id="brief"><label for="interest">I’m interested in</label><select id="interest"><option>Exploring AI</option><option>AI audit</option><option>AI automation</option><option>AI implementation</option><option>Branded AI Studio</option></select>
+<label for="task">What would you like to improve?</label><textarea id="task" maxlength="650" rows="4" placeholder="We spend hours copying inquiries from email to our CRM…"></textarea>
+<div class="actions"><button class="btn">Open email app <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></button><button class="text" type="button" id="copy">Copy draft</button></div>
+<p role="status" id="status">Review and send in your email app. Nothing is sent here.</p><a class="email" href="mailto:ailyfeagency@gmail.com">ailyfeagency@gmail.com</a></form></dialog>
+<dialog id="guide" aria-labelledby="guideName">
+<div class="chatTop"><span class="face"><img alt="" src="don.webp"></span><div><h2 id="guideName">Ask Don</h2><small>Automated guide · Prewritten answers</small></div></div>
+<div id="log" tabindex="0" role="log" aria-label="Conversation"><p>Hi! I’m Don’s virtual guide. What would you like to take off your team’s plate?</p></div>
+<div id="prompts"></div>
+<form id="question"><label class="sr" for="query">Ask about our services</label><input id="query" maxlength="350" required placeholder="Ask about our services…" autocomplete="off"><button aria-label="Ask question"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="m3 3 18 9-18 9 3-9zM6 12h14"/></svg></button></form>
+<small>Keep private information out of chat. <button type="button" class="text" id="reset">Clear chat</button></small></dialog>
+<dialog id="privacy" aria-labelledby="privTitle"><h2 id="privTitle">Privacy</h2><p>This site runs the guide and sample workflows in your browser. Chat entries stay on this page until you clear them or reload. The site uses no analytics or advertising cookies.</p><p>GitHub Pages hosts the site and may log visits. When you open an email draft, your email app handles its contents. If you send it, we use your message to respond to your inquiry.</p><a class="email" href="mailto:ailyfeagency@gmail.com">ailyfeagency@gmail.com</a></dialog>
+<template id="x"><button class="x" aria-label="Close dialog"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5 5 19"/></svg></button></template>
+</body></html>
