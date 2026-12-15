@@ -11,6 +11,7 @@
 <script defer src="orb.js"></script><script defer src="app.js"></script>
 </head>
 <body id="top">
+<canvas id="aurora" hidden aria-hidden="true"></canvas>
 <a href="#main" class="skip">Skip to content</a>
 <header><div class="wrap bar"><a class="logo" href="#top" aria-label="AI Lyfe Agency home"><img src="in-orbit.svg" width="660" height="220" alt="AI Lyfe Agency"></a>
 <nav id="nav" aria-label="Main"><div class="branch"><button class="rootLink" aria-expanded="false" aria-controls="fly0">Services <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
@@ -111,18 +112,39 @@
 </div></div>
 <div id="showcase" class="wrap" role="region" aria-labelledby="showTitle">
 <div class="showHead"><h3 id="showTitle">One brief. Four formats.</h3>
-<div class="formats" role="group" aria-label="Campaign format"><button aria-pressed="true">Image</button><button aria-pressed="false">Video</button><button aria-pressed="false">Music</button><button aria-pressed="false">Brand</button></div></div>
+<div class="formats" role="group" aria-label="Campaign format"><button aria-pressed="true">Image</button><button aria-pressed="false">Video</button><button aria-pressed="false">Music</button><button aria-pressed="false">Brand kit</button></div></div>
 <div class="feature">
 <div class="artwork">
 <img class="piece" src="maple-image.webp" width="1024" height="637" loading="lazy" alt="Coffee, croissants and berry tarts in a sunlit bakery">
 <video class="piece" hidden playsinline muted controls preload="none" aria-label="Silent film of a baker dusting berry tarts with sugar" poster="maple-video.webp" src="maple-video.mp4"></video>
 <div class="piece soundtrack" hidden><div class="soundBars" aria-hidden="true"></div><audio controls preload="none" aria-label="Instrumental bakery theme" src="maple-music.mp3"></audio></div>
-<div class="piece identity" hidden><img src="maple-logo.webp" alt="Maple &amp; Main Bakery logo with a maple leaf and wheat" loading="lazy" width="512" height="512"><div aria-hidden="true"><span>#F6EBDD</span><span>#E9B872</span><span>#7A4A2A</span></div></div>
+<div class="piece identity" hidden>
+ <div class="brandView">
+  <img id="packaging" src="maple-packaging.webp" alt="Maple &amp; Main’s maple leaf and wheat logo on a takeaway cup and a gold-ribboned pastry box beside a croissant" loading="lazy" width="1440" height="810">
+  <img id="bakeryLogo" src="maple-logo.webp" alt="Maple &amp; Main Bakery logo with a maple leaf and wheat" loading="lazy" width="512" height="512" hidden>
+  <div class="brandSwitch" role="group" aria-label="Brand preview">
+   <button aria-pressed="true" aria-controls="packaging"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 3 7v10l9 5 9-5V7L12 2Zm0 20V12L3 7m9 5 9-5m-4.5 2.5-9-5"/></svg>Packaging</button>
+   <button aria-pressed="false" aria-controls="bakeryLogo"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="m3 3 13 4 4 9-4 4-9-4L3 3Zm0 0 7 7m1.5-.5a2 2 0 1 0 .01 0M14 22l8-8"/></svg>Logo</button>
+  </div>
+ </div>
+ <div class="palette">
+  <div class="paletteHead">
+   <strong>Brand colors</strong>
+   <button aria-expanded="false" aria-controls="vanillaCode honeyCode espressoCode hexHelp"><span>Show color codes</span><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+  </div>
+  <ul>
+   <li style="--swatch:#F6EBDD"><b>Vanilla</b>Cup &amp; box<code hidden id="vanillaCode">#F6EBDD</code></li>
+   <li style="--swatch:#E9B872"><b>Honey gold</b>Ribbon &amp; leaf<code hidden id="honeyCode">#E9B872</code></li>
+   <li style="--swatch:#7A4A2A"><b>Espresso</b>Lid &amp; lettering<code hidden id="espressoCode">#7A4A2A</code></li>
+  </ul>
+  <p id="hexHelp" hidden>Designers use these hex codes to match the bakery’s colors on websites and social posts.</p>
+ </div>
+</div>
 </div>
 <div class="story">
 <p class="tag">Fictional campaign</p>
 <h4>Maple &amp; Main</h4>
-<p>A neighborhood bakery is hosting its first open house. Give people a taste of Saturday morning before they walk in.</p>
+<p>A neighborhood bakery is planning its first open house. How can we give people a taste of Saturday morning before they walk in?</p>
 <div class="caption" aria-live="polite" aria-atomic="true"><strong></strong><p></p></div>
 <div class="browse"><button aria-label="Previous format"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H4m6 6-6-6 6-6"/></svg></button><button aria-label="Next format"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></button><span aria-hidden="true"><b>01</b> / 04</span></div>
 </div></div>
@@ -143,7 +165,7 @@
 </div></section>
 <section id="contact" class="wrap section"><div class="closer"><h2>What’s taking up your time?</h2><p>Tell us about one task you’d like to change.</p><button class="btn" data-talk>Start a conversation <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></button><a class="email" href="mailto:ailyfeagency@gmail.com">ailyfeagency@gmail.com</a></div></section>
 </main>
-<footer><div class="wrap"><a class="logo" href="#top" aria-label="AI Lyfe Agency home"><img src="in-orbit.svg" width="660" height="220" alt="AI Lyfe Agency"></a><div class="footlinks"><div><strong>Services</strong><a href="#services">What we deliver</a><a href="#workflow">Workflow examples</a><a href="#studio">AI Studio</a></div><div><strong>Plan a project</strong><a href="#calculator">Time calculator</a><a href="#process">Project roadmap</a><a href="#guides">Field guides</a></div><div><strong>Agency</strong><a href="#about">Meet Don</a><a href="#faq">Common questions</a><a href="#contact">Contact us</a></div></div><div class="bottom"><span>© 2026 AI Lyfe Agency</span><button class="text" id="privacyBtn">Privacy</button><a href="#top">Back to top ↑</a></div></div></footer>
+<footer><div class="wrap"><a class="logo" href="#top" aria-label="AI Lyfe Agency home"><img src="in-orbit.svg" width="660" height="220" alt="AI Lyfe Agency"></a><div class="footlinks"><div><strong>Services</strong><a href="#services">What we deliver</a><a href="#workflow">Workflow examples</a><a href="#studio">AI Studio</a></div><div><strong>Plan a project</strong><a href="#calculator">Time calculator</a><a href="#process">Project roadmap</a><a href="#guides">Field guides</a></div><div><strong>Agency</strong><a href="#about">Meet Don</a><a href="#faq">Common questions</a><a href="#contact">Contact us</a></div></div><div class="bottom"><span>© 2026 AI Lyfe Agency</span><button class="text" id="backgroundMotion" hidden>Pause background</button><button class="text" id="privacyBtn">Privacy</button><a href="#top">Back to top ↑</a></div></div></footer>
 <button id="companion" data-chat aria-haspopup="dialog" hidden><img src="don-standing.webp" alt="" width="820" height="1230"><span><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 11a9 9 0 0 1-13 8L3 21l1.5-5A9 9 0 1 1 21 11ZM8 11h.1M12 11h.1M16 11h.1"/></svg> Ask Don</span></button>
 <dialog id="inquiry" aria-labelledby="subject">
 <p class="tag">Get in touch</p><h2 id="subject">Let’s talk.</h2>

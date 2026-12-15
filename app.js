@@ -146,7 +146,7 @@ const captions=[
  ['Open house invitation','Warm window light puts the morning spread at the center of an invitation.'],
  ['Social video · 9 sec','A dusting of sugar on fresh berry tarts makes a short, silent clip for a social feed.'],
  ['Background music · 30 sec','An upbeat acoustic track for the bakery’s event reel.'],
- ['Brand concept','A maple leaf and a stalk of wheat give the bakery a mark for bags, menus and signs.']
+ ['A logo customers take home','A maple leaf and a wheat stalk form the logo. Its honey gold and espresso brown reappear on the box ribbon and cup lid.']
 ];
 let currentFormat=0;
 function feature(n){
@@ -174,6 +174,24 @@ formats.forEach((button,i)=>{
 $('.browse button').onclick=()=>feature(currentFormat-1);
 $('.browse button+button').onclick=()=>feature(currentFormat+1);
 feature(0);
+
+// The packaging shows the finished design. Keep technical color values optional.
+const brandViews=all('.brandSwitch button');
+brandViews.forEach(view=>{
+ view.onclick=()=>{
+  brandViews.forEach(button=>{
+   button.setAttribute('aria-pressed',String(button===view));
+   document.getElementById(button.getAttribute('aria-controls')).hidden=button!==view;
+  });
+ };
+});
+const colorToggle=$('.paletteHead button');
+colorToggle.onclick=()=>{
+ const show=colorToggle.getAttribute('aria-expanded')==='false';
+ colorToggle.setAttribute('aria-expanded',String(show));
+ colorToggle.querySelector('span').textContent=show?'Hide color codes':'Show color codes';
+ colorToggle.getAttribute('aria-controls').split(' ').forEach(id=>document.getElementById(id).hidden=!show);
+};
 const sound=$('.soundtrack audio'),bars=$('.soundBars');
 for(let i=0;i<52;i++){
  const bar=document.createElement('i');

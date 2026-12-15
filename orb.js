@@ -77,3 +77,83 @@ function sync(){
 motion.addEventListener('change',sync);
 new IntersectionObserver(([entry])=>{visible=entry.isIntersecting;sync()}).observe(el);
 })();
+
+// One small field of light spans the viewport. Only the colors move, never the layout.
+(() => {
+ const canvas=document.querySelector('#aurora');
+ const toggle=document.querySelector('#backgroundMotion');
+ const ctx=canvas.getContext('2d',{alpha:false});
+ if(!ctx)return;
+ const reduced=matchMedia('(prefers-reduced-motion: reduce)');
+ const {sin,cos}=Math;
+ let image,paused=false,elapsed=0,previous=null,frameId;
+
+ // Paint two curved ribbons with a broad falloff and a narrower luminous edge.
+ function draw(t){
+  const {width:w,height:h,data}=image;
+  const crest=.32+.16*sin(t*.73);
+  const trough=.69+.15*cos(.96*t);
+  for(let i=0;i<w;i++){
+   const x=i/w;
+   const a=crest+.23*sin(5.3*x-t-.9)+.055*cos(11*x+.51*t);
+   const b=trough+.23*cos(4.7*x+.82*t)+.06*sin(9*x-.73*t);
+   const bend=.06+.055*sin(7*x+.65*t);
+   const teal=.5+.5*cos(4.4*x-1.15*t);
+   const violet=.5+.5*sin(4.6*x-t-2.4);
+   const strength=.46+.42*(2*x-1)**2+.12*sin(8*x+t);
+   for(let j=0,k=4*i;j<h;j++,k+=4*w){
+    const y=j/h, u=y-a, v=y-b;
+    const light=strength*(.67/(1+19*u*u)+.38/(1+390*u*u)+.17/(1+2300*(u+bend)*(u+bend)));
+    const glow=strength*(.68/(1+17*v*v)+.42/(1+280*v*v)+.16/(1+1500*(v-bend)*(v-bend)));
+    const r=5+(15-15*teal)*light+(8+66*violet)*glow;
+    const g=12+(39+49*teal)*light+(56-35*violet)*glow;
+    const blue=25+(106-35*teal)*light+(95+18*violet)*glow;
+    // Limit brightness where the curves cross so muted copy stays legible.
+    const energy=.213*r*r+.715*g*g+.072*blue*blue;
+    const gain=energy>4900 ? 70/Math.sqrt(energy) : 1;
+    data[k]=r*gain;
+    data[k+1]=g*gain;
+    data[k+2]=blue*gain;
+    data[k+3]=255;
+   }
+  }
+  ctx.putImageData(image,0,0);
+ }
+ function resize(){
+  const scale=Math.min(.3,360/innerWidth,300/innerHeight);
+  const w=Math.max(1,Math.round(innerWidth*scale)),h=Math.max(1,Math.round(innerHeight*scale));
+  if(image && image.width===w && image.height===h)return;
+  canvas.width=w;
+  canvas.height=h;
+  image=ctx.createImageData(w,h);
+  draw(elapsed);
+ }
+ function frame(now){
+  if(previous===null)previous=now;
+  if(now-previous>=40){
+   elapsed+=Math.min(100,now-previous)*.00017;
+   previous=now;
+   draw(elapsed);
+  }
+  frameId=requestAnimationFrame(frame);
+ }
+ function sync(){
+  cancelAnimationFrame(frameId);
+  previous=null;
+  const enabled=!reduced.matches;
+  canvas.hidden=toggle.hidden=!enabled;
+  document.body.classList.toggle('hasAurora',enabled);
+  if(!enabled || document.hidden)return;
+  resize();
+  if(!paused)frameId=requestAnimationFrame(frame);
+ }
+ toggle.onclick=()=>{
+  paused=!paused;
+  toggle.textContent=paused?'Resume background':'Pause background';
+  sync();
+ };
+ reduced.addEventListener('change',sync);
+ document.addEventListener('visibilitychange',sync);
+ window.addEventListener('resize',()=>{if(!canvas.hidden)resize()});
+ sync();
+})();

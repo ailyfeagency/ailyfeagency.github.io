@@ -203,3 +203,16 @@ footer .logo img{width:180px}
 }
 @media(max-width:370px){#guide[open]{padding:13px;gap:8px}#guide .chatTop small{font-size:11px}#guide #log p{margin-bottom:6px;line-height:1.42}#guide #prompts button{font-size:12px}}
 @media(max-height:440px){#guide[open]{display:block}#guide #log{max-height:44dvh}}
+
+/* Translucent section tints share one animated backdrop. The original solid
+   gradients remain in place without JavaScript or with reduced motion. */
+#aurora{position:fixed;inset:0;width:100%;height:100%;z-index:-1;mask-image:none;pointer-events:none}
+.hasAurora{isolation:isolate}
+.hasAurora .hero{background:radial-gradient(ellipse at 76% 46%,#164a7461,transparent 48%),radial-gradient(ellipse at 90% 75%,#43157755,transparent 36%),linear-gradient(0deg,transparent,#050d1e38)}
+.hasAurora .hero:after{background:linear-gradient(transparent,#050c1930,transparent)}
+.hasAurora #calculator{background:radial-gradient(ellipse at 8% 0,#07515d70,transparent 58%),linear-gradient(115deg,#08243259,#07172935 77%)}
+.hasAurora #studio{background:radial-gradient(ellipse at 85% 17%,#62358777,transparent 48%),radial-gradient(ellipse at 12% 83%,#1f357e77,transparent 58%),#110f264f}
+.hasAurora #faq{background:radial-gradient(ellipse at bottom left,#25286599,#131f4459 40%,#08142733 78%)}
+.hasAurora .closer{background:linear-gradient(110deg,#0e515e99,#10254a88 44%,#43268399)}
+.hasAurora footer{background:#040a1566}
+@media print{#aurora,#backgroundMotion{display:none}}

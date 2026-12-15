@@ -372,12 +372,49 @@ video.piece{object-fit:contain;background:#020710}
 .browse span{font:500 16px var(--display);letter-spacing:.1em;margin-left:9px;color:#96abc2}
 .browse b{color:white}
 #showcase>small{display:block;color:var(--muted);font-size:13px;margin-top:16px}
-.identity{display:grid;place-items:center;background:#f4e8d0;grid-template-rows:minmax(0,1fr) 14%}
-.identity img{width:100%;height:100%;object-fit:contain}
-.identity div{display:flex;width:100%;height:100%;color:#412513;font:700 clamp(12px,1.2vw,17px) var(--display)}
-.identity span{flex:1;display:grid;place-items:center;background:#f6ebdd}
-.identity span+span{background:#e9b872}
-.identity span:last-child{background:#7a4a2a;color:white}
+.artwork:has(.identity:not([hidden])){aspect-ratio:auto;display:grid;container-type:inline-size}
+.identity{position:relative;display:grid;grid-template-rows:1fr auto;height:auto;background:#fffaf2;color:#381f12;animation:none}
+.brandView{position:relative;min-height:51cqw;background:#f4e8d0;overflow:hidden}
+.brandView img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;animation:zoomIn .44s ease-out}
+#bakeryLogo{object-fit:contain;padding-top:36px;scale:1.27;clip-path:inset(11% 0);animation:brandReveal .3s ease-out}
+@keyframes brandReveal{from{opacity:.3}}
+.brandSwitch{position:absolute;top:16px;right:16px;display:flex;padding:4px;gap:2px;border:1px solid #ffffff50;background:#15100bd9;backdrop-filter:blur(16px);box-shadow:0 3px 14px #24160940;border-radius:32px}
+.brandSwitch button,.paletteHead button{display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:800;min-height:36px;gap:7px}
+.brandSwitch button{color:#fff;padding:0 14px;border-radius:24px}
+.brandSwitch button:hover{background:#ffffff24}
+.brandSwitch button[aria-pressed=true]{background:#fffaf2;color:#40240f}
+.identity button:focus-visible{outline:3px solid #086bca;outline-offset:1px;box-shadow:0 0 0 5px white}
+.palette{padding:12px 4% 22px;border-top:1px solid #75492222}
+.paletteHead{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}
+.paletteHead strong{font:700 20px/1.1 var(--display);letter-spacing:-.035em}
+.paletteHead button{color:#774424;min-height:40px;gap:4px}
+.paletteHead button:hover span{text-decoration:underline;text-underline-offset:4px}
+.paletteHead button[aria-expanded=true] .i{transform:rotate(180deg)}
+.palette ul{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:0;padding:0;list-style:none}
+.palette li{display:grid;grid-template-columns:auto 1fr;align-content:center;column-gap:clamp(8px,1.7cqw,14px);color:#6a5142;font-size:clamp(12px,2cqw,14px);line-height:1.5}
+.palette li:before{content:'';grid-row:1/4;align-self:center;width:clamp(34px,7.5cqw,56px);aspect-ratio:1;border-radius:24%;background:var(--swatch);box-shadow:inset 0 0 0 1px #582f1926,0 3px 6px #5123000d}
+.palette b{color:#381f12;font-size:clamp(14px,2.35cqw,17px)}
+.palette code{font:600 13px/1.6 monospace;user-select:all;color:#542f1a}
+#hexHelp{font-size:13px;line-height:1.45;color:#62412e;margin:15px 0 0;padding-top:12px;border-top:1px solid #75492233}
+@container (max-width:510px){
+ .brandView{min-height:59cqw;overflow:visible}
+ .brandSwitch{top:auto;right:50%;bottom:0;transform:translate(50%,50%);background:#2a1b12}
+ .brandSwitch button{min-height:38px}
+ #bakeryLogo{padding:0 0 18px;clip-path:inset(11% 0 13%)}
+ .palette{padding:32px 4% 17px}
+ .paletteHead strong{font-size:17px}
+ .paletteHead button{font-size:12px}
+ .palette ul{gap:6px}
+ .palette li{display:block}
+ .palette li:before{display:block;width:100%;height:32px;border-radius:7px;margin-bottom:6px}
+ .palette b,.palette code{display:block}
+}
+@container (max-width:325px){
+ .palette li{font-size:11px}
+ .palette b,.palette code{font-size:13px}
+ .paletteHead strong{font-size:16px}
+ .paletteHead button{gap:1px}
+}
 .soundtrack{display:grid;place-content:center;justify-items:center;gap:32px;background:radial-gradient(ellipse at 38% 36%,#146c8888,transparent 68%),radial-gradient(ellipse at 95% 65%,#4f378fa8,transparent 68%),#070e1f}
 .soundtrack audio{width:min(76%,400px);height:45px}
 .soundBars{display:flex;align-items:center;justify-content:center;gap:1%;width:100%;height:clamp(70px,11vw,164px);filter:drop-shadow(0 0 13px #3bfad466)}
@@ -398,7 +435,6 @@ video.piece{object-fit:contain;background:#020710}
 @media(max-width:520px){
  .story{padding:22px}.showHead{margin-bottom:18px}
  .soundtrack{gap:12px}.soundtrack audio{width:90%;height:40px}
- .identity{grid-template-rows:minmax(0,1fr) 20%}
  .caption{min-height:154px}
  .story .tag{font-size:10px}
 }
