@@ -149,7 +149,8 @@ new IntersectionObserver(([entry])=>{visible=entry.isIntersecting;sync()}).obser
  }
  toggle.onclick=()=>{
   paused=!paused;
-  toggle.textContent=paused?'Resume background':'Pause background';
+  document.body.toggleAttribute('data-still',paused);
+  toggle.textContent=paused?'Resume background & poses':'Pause background & poses';
   sync();
  };
  reduced.addEventListener('change',sync);

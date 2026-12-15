@@ -57,7 +57,7 @@
 </div>
 <div class="host">
 <button id="ask" data-chat aria-haspopup="dialog" aria-label="Ask Don a question">
-<span class="padLight"></span><img src="don-standing.webp" width="820" height="1230" alt="Don Martin standing in a navy suit, welcoming your questions">
+<span class="padLight"></span><span class="donActor"><img src="don-standing.webp" width="820" height="1230" alt="Don Martin standing in a navy suit, welcoming your questions"></span>
 <span class="speech"><span>What could AI do<br>for your business?</span><strong><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 11a9 9 0 0 1-13 8L3 21l1.5-5A9 9 0 1 1 21 11ZM8 11h.1M12 11h.1M16 11h.1"/></svg> Ask Don <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></strong></span>
 </button></div>
 <div class="art" aria-hidden="true"><canvas id="light" width="800" height="800"></canvas><div class="orbit"><b></b><b></b></div><div class="orbit second"><b></b></div></div>
@@ -229,8 +229,8 @@
 </div></section>
 <section id="contact" class="wrap section"><div class="closer"><h2>What’s taking up your time?</h2><p>Tell us about one task you’d like to change.</p><button class="btn" data-talk>Start a conversation <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></button><a class="email" href="mailto:ailyfeagency@gmail.com">ailyfeagency@gmail.com</a></div></section>
 </main>
-<footer><div class="wrap"><a class="logo" href="#top" aria-label="AI Lyfe Agency home"><img src="in-orbit.svg" width="660" height="220" alt="AI Lyfe Agency"></a><div class="footlinks"><div><strong>Services</strong><a href="#services">What we deliver</a><a href="#workflow">Workflow examples</a><a href="#studio">AI Studio</a></div><div><strong>Plan a project</strong><a href="#calculator">Time calculator</a><a href="#process">Project roadmap</a><a href="#guides">Field guides</a></div><div><strong>Agency</strong><a href="#about">Meet Don</a><a href="#faq">Common questions</a><a href="#contact">Contact us</a></div></div><div class="bottom"><span>© 2026 AI Lyfe Agency</span><button class="text" id="backgroundMotion" hidden>Pause background</button><button class="text" id="privacyBtn">Privacy</button><a href="#top">Back to top ↑</a></div></div></footer>
-<button id="companion" data-chat aria-haspopup="dialog" hidden><img src="don-standing.webp" alt="" width="820" height="1230"><span><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 11a9 9 0 0 1-13 8L3 21l1.5-5A9 9 0 1 1 21 11ZM8 11h.1M12 11h.1M16 11h.1"/></svg> Ask Don</span></button>
+<footer><div class="wrap"><a class="logo" href="#top" aria-label="AI Lyfe Agency home"><img src="in-orbit.svg" width="660" height="220" alt="AI Lyfe Agency"></a><div class="footlinks"><div><strong>Services</strong><a href="#services">What we deliver</a><a href="#workflow">Workflow examples</a><a href="#studio">AI Studio</a></div><div><strong>Plan a project</strong><a href="#calculator">Time calculator</a><a href="#process">Project roadmap</a><a href="#guides">Field guides</a></div><div><strong>Agency</strong><a href="#about">Meet Don</a><a href="#faq">Common questions</a><a href="#contact">Contact us</a></div></div><div class="bottom"><span>© 2026 AI Lyfe Agency</span><button class="text" id="backgroundMotion" hidden>Pause background &amp; poses</button><button class="text" id="privacyBtn">Privacy</button><a href="#top">Back to top ↑</a></div></div></footer>
+<button id="companion" data-chat aria-haspopup="dialog" hidden><span class="donActor"><img src="don-standing.webp" alt="" width="820" height="1230"></span><span><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 11a9 9 0 0 1-13 8L3 21l1.5-5A9 9 0 1 1 21 11ZM8 11h.1M12 11h.1M16 11h.1"/></svg> Ask Don</span></button>
 <dialog id="inquiry" aria-labelledby="subject">
 <p class="tag">Get in touch</p><h2 id="subject">Let’s talk.</h2>
 <p>Prepare a short email for our team. Please leave out private records and passwords.</p>
@@ -239,7 +239,7 @@
 <div class="actions"><button class="btn">Open email app <svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></button><button class="text" type="button" id="copy">Copy draft</button></div>
 <p role="status" id="status">Review and send in your email app. Nothing is sent here.</p><a class="email" href="mailto:ailyfeagency@gmail.com">ailyfeagency@gmail.com</a></form></dialog>
 <dialog id="guide" aria-labelledby="guideName">
-<div class="chatTop"><div class="chatHost"><img alt="" src="don-standing.webp"></div><div><h2 id="guideName">Ask Don</h2><small>Automated Q&A · Local to this page</small></div></div>
+<div class="chatTop"><div class="chatHost"><span class="donActor"><img alt="" src="don-standing.webp"></span></div><div><div class="guideHeading"><h2 id="guideName">Ask Don</h2><button id="guideMotion" type="button" aria-label="Pause motion"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 2h3.5v12H3zm6.5 0H13v12H9.5z"/><path d="M3 1l11 7-11 7z"/></svg></button></div><small>Automated Q&A · Local to this page</small></div></div>
 <div id="log" tabindex="0" role="log" aria-label="Conversation"><p>Hi, I’m Don’s virtual guide. What task would you like to spend less time on? I can walk you through a pilot or estimate the time it takes now.</p></div>
 <div id="prompts"></div>
 <form id="question"><label class="sr" for="query">Ask about our services</label><input id="query" maxlength="350" required placeholder="Ask about our services…" autocomplete="off"><button aria-label="Ask question"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="m3 3 18 9-18 9 3-9zM6 12h14"/></svg></button></form>

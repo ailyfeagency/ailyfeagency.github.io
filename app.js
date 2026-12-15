@@ -404,8 +404,165 @@ all('.road button').forEach(button=>{
  button.onclick=()=>button.setAttribute('aria-expanded',String(button.getAttribute('aria-expanded')!=='true'));
 });
 
+// Register each 627px sprite cell on the original 820 x 1230 figure.
+// Paths follow the suit seams. The original head, glasses and legs never change.
+function donFrames(original,sheets){
+ const arm='M72 98H297V215L340 295 347 400 273 501H72Z';
+ const thumb='M76 150H277L288 220 371 231 411 342 386 401 335 442 266 497H76Z';
+ const chest='M90 151H280L291 217 362 267 423 263 457 291 510 282 523 345 430 415 341 444 268 503H90Z';
+ const pockets='M84 175H269L288 220 364 284 423 360 458 455 444 536 426 585 414 685H84Z';
+ const folded='M58 163H257L288 220 360 298 407 345 430 350 484 355 489 305 486 274 496 225 561 155H761V683H58Z';
+ const open=arm+' M511 170H758V683H485L506 588 513 500 537 319 557 252Z';
+ const poses=[
+  null,
+  [0,0,42,1.125,arm],       // Wave
+  [1,0,45,1.08,arm],        // One idea
+  [0,1,42,1.125,thumb],      // Thumbs up
+  [0,2,42,1.125,chest],     // Hand over heart
+  [1,1,45,1.08,folded],     // Folded arms
+  [0,3,40,1.126,pockets],   // At ease
+  [1,3,45,1.08,open],       // Open palms
+ ];
+ const layer=document.createElement('canvas');
+ layer.width=820;layer.height=720;
+ const mask=layer.getContext('2d');
+ function draw(canvas,n){
+  const c=canvas.getContext('2d');
+  c.clearRect(0,0,820,1230);
+  c.drawImage(original,0,0);
+  if(n===0)return;
+  const [sheet,cell,x,sx,outline]=poses[n];
+  mask.clearRect(0,0,820,720);
+  mask.save();
+  mask.filter=outline===folded?'blur(2.5px)':'blur(5px)';
+  mask.fill(new Path2D(outline));
+  mask.clearRect(305,0,160,198); // Exclude even the soft edge from the face.
+  c.save();
+  c.globalCompositeOperation='destination-out';
+  c.drawImage(layer,0,0);
+  mask.filter='none';
+  mask.globalCompositeOperation='source-in';
+  mask.drawImage(sheets[sheet],(cell%2)*627,cell<2?0:627,627,627,x,0,627*sx,627*1.15);
+  mask.restore();
+  c.globalCompositeOperation='lighter';
+  c.drawImage(layer,0,0);
+  c.restore();
+  if(outline===folded){
+   // Reuse Don's navy watch dial at the new wrist angle.
+   c.save();
+   c.translate(409.5,366);
+   c.rotate(-1.08);
+   c.beginPath();
+   c.ellipse(0,0,12,12,0,0,Math.PI*2);
+   c.clip();
+   c.drawImage(original,560,582,22,27,-12,-12,24,24);
+   c.restore();
+  }
+ }
+ return {count:poses.length,draw};
+}
+
 // Pointer highlights and one-time section entrances are decorative.
 const reduced=matchMedia('(prefers-reduced-motion:reduce)');
+
+// Use one clock for all three placements. Two isolated layers cross-dissolve
+// without dimming shared details. No canvas draws between pose changes.
+(()=>{
+ const hosts=[...all('.donActor')];
+ // Only request the independent static copy if the base image fails.
+ hosts.forEach(host=>{
+  const img=host.querySelector('img');
+  function fallback(){
+   img.removeEventListener('error',fallback);
+   img.src='don-backup.webp';
+  }
+  img.addEventListener('error',fallback);
+  if(img.complete&&!img.naturalWidth)fallback();
+ });
+ const original=hosts[0].querySelector('img');
+ const delay=4500;
+ let frames,layers,loading,timer,pose=0;
+ function display(n){
+  const slot=n%2;
+  const master=layers[0][slot];
+  frames.draw(master,n);
+  layers.forEach((pair,i)=>{
+   const dst=pair[slot];
+   if(i){
+    const ctx=dst.getContext('2d');
+    ctx.clearRect(0,0,dst.width,dst.height);
+    ctx.drawImage(master,0,0,dst.width,dst.height);
+   }
+   hosts[i].dataset.pose=n;
+   hosts[i].classList.toggle('alternate',slot===1);
+  });
+  pose=n;
+ }
+ function schedule(){
+  clearTimeout(timer);
+  if(reduced.matches||document.hidden||document.body.hasAttribute('data-still'))return;
+  timer=setTimeout(()=>{
+   display((pose+1)%frames.count);
+   schedule();
+  },delay);
+ }
+ function restore(){
+  clearTimeout(timer);
+  hosts.forEach(host=>{
+   host.querySelectorAll('canvas').forEach(c=>c.remove());
+   delete host.dataset.pose;
+   host.classList.remove('alternate');
+  });
+  layers=null;
+ }
+ async function prepare(){
+  const sheets=['don-gestures-1.webp','don-gestures-2.webp'].map(src=>{
+   const img=new Image();
+   img.src=src;
+   return img;
+  });
+  await Promise.all([original,...sheets].map(img=>img.decode()));
+  if(sheets.some(img=>img.naturalWidth!==1254||img.naturalHeight!==1254))throw new Error('Incomplete gesture sheet');
+  return donFrames(original,sheets);
+ }
+ async function sync(){
+  clearTimeout(timer);
+  if(reduced.matches){restore();return}
+  if(document.hidden||document.body.hasAttribute('data-still'))return;
+  if(!frames){
+   if(loading)return;
+   loading=true;
+   try{frames=await prepare()}catch{return}
+   sync();
+   return;
+  }
+  if(!layers){
+   layers=hosts.map((host,i)=>[0,1].map(()=>{
+    const cv=document.createElement('canvas');
+    cv.width=[820,340,720][i];
+    cv.height=cv.width*1.5;
+    cv.setAttribute('aria-hidden','true');
+    host.append(cv);
+    return cv;
+   }));
+   try{display(0)}catch{restore();return}
+  }
+  schedule();
+ }
+ document.addEventListener('visibilitychange',sync);
+ reduced.addEventListener('change',sync);
+ const chatMotion=$('#guideMotion');
+ const toggle=$('#backgroundMotion');
+ function updateMotion(){
+  const label=document.body.hasAttribute('data-still')?'Resume motion':'Pause motion';
+  chatMotion.title=label;
+  chatMotion.setAttribute('aria-label',label);
+ }
+ chatMotion.addEventListener('click',()=>toggle.click());
+ toggle.addEventListener('click',()=>{updateMotion();sync()});
+ updateMotion();
+ sync();
+})();
 all('.offering,.guideCard,.road li').forEach(card=>{
  card.addEventListener('pointermove',e=>{
   if(reduced.matches||e.pointerType!=='mouse')return;
